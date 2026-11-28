@@ -165,7 +165,7 @@
   display: block;
   width: 100%;
   height: 2.8rem;
-  overflow: visible;
+  overflow: hidden;
 }
 
 .exp07-life__area {
@@ -2488,6 +2488,7 @@
   background: transparent;
   opacity: 0.85;
   cursor: pointer;
+  white-space: nowrap;
   animation: exp07-reveal-in 1.6s ease both;
   transition: opacity 0.3s ease, border-color 0.3s ease, color 0.3s ease, background 0.3s ease;
 }
@@ -2516,6 +2517,174 @@
 
 .is-world.is-focused .exp07-capture {
   top: calc(var(--site-header-h) + 9.6rem);
+}
+
+/* Capture + Export form share one row (top right). */
+.exp07-shots {
+  position: absolute;
+  top: calc(var(--site-header-h) + 6.8rem);
+  right: 3.4vw;
+  z-index: 4;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.exp07-shots .exp07-capture {
+  position: static;
+}
+
+.is-world.is-focused .exp07-shots {
+  top: calc(var(--site-header-h) + 9.6rem);
+}
+
+/* The life graph is the first thing in the panel. Keep it clear of the
+   capture / export row, or it reads as a broken second line on those buttons. */
+.is-world.is-focused .exp07-panel {
+  top: calc(var(--site-header-h) + 13.2rem);
+  max-height: calc(100% - var(--site-header-h) - 19.2rem);
+}
+
+/* Export form: the life alone, transparent PNG / PNG sequence. */
+.exp07-formx {
+  position: relative;
+}
+
+.exp07-formx__glyph {
+  width: 0.62rem;
+  height: 0.62rem;
+  border: 1px dashed currentColor;
+  border-radius: 2px;
+}
+
+.exp07-formx.is-recording .exp07-formx__toggle {
+  opacity: 1;
+  color: var(--exp07-ink);
+  border-color: var(--exp07-line-strong);
+}
+
+.exp07-formx.is-recording .exp07-formx__glyph {
+  border: 0;
+  border-radius: 50%;
+  background: #ff6b7d;
+  animation: exp07-formx-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes exp07-formx-pulse {
+  50% { opacity: 0.35; }
+}
+
+.exp07-formx__panel {
+  position: absolute;
+  top: calc(100% + 0.6rem);
+  right: 0;
+  z-index: 6;
+  width: 17.5rem;
+  padding: 0.9rem 1rem 0.8rem;
+  border: 1px solid var(--exp07-line);
+  border-radius: 0.6rem;
+  background: var(--exp07-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: var(--exp07-ink);
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+  animation: exp07-reveal-in 0.4s ease both;
+}
+
+.exp07-formx__lead {
+  margin: 0 0 0.7rem;
+  line-height: 1.45;
+  color: var(--exp07-ink-soft);
+}
+
+.exp07-formx__row {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-bottom: 0.45rem;
+}
+
+.exp07-formx__row > span {
+  width: 3.2rem;
+  font-size: 0.52rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--exp07-ink-soft);
+}
+
+.exp07-formx__row button,
+.exp07-formx__actions button {
+  padding: 0.28rem 0.55rem;
+  border: 1px solid var(--exp07-line);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.55rem;
+  letter-spacing: 0.08em;
+  color: var(--exp07-ink-soft);
+  background: transparent;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.exp07-formx__row button:hover,
+.exp07-formx__actions button:hover {
+  color: var(--exp07-ink);
+  border-color: var(--exp07-line-strong);
+}
+
+.exp07-formx__row button.is-on {
+  color: var(--exp07-ink);
+  border-color: var(--exp07-line-strong);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.exp07-formx button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.exp07-formx__check {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0.2rem 0 0.75rem;
+  color: var(--exp07-ink-soft);
+  cursor: pointer;
+}
+
+.exp07-formx__actions {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.exp07-formx__actions button {
+  flex: 1;
+  padding: 0.45rem 0.6rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.exp07-formx__actions button.is-rec {
+  color: var(--exp07-ink);
+}
+
+.exp07-formx.is-recording .exp07-formx__actions button.is-rec {
+  border-color: #ff6b7d;
+  color: #ffb3bd;
+}
+
+.exp07-formx__note {
+  margin: 0.65rem 0 0;
+  line-height: 1.45;
+  word-break: break-all;
+}
+
+.exp07-formx__note.is-quiet {
+  word-break: normal;
+  color: var(--exp07-ink-soft);
+  opacity: 0.8;
 }
 
 /* A soft shutter: the frame whitens for an instant, then clears. */
@@ -2605,5 +2774,285 @@
 @media (prefers-reduced-motion: reduce) {
   .exp07-underworld-hint {
     animation: exp07-underworld-hint 6.6s linear both;
+  }
+}
+
+/* System Reveal — a drawn diagram over the world already on screen. */
+.exp07-sysreveal-toggle {
+  position: absolute;
+  right: 3.4vw;
+  bottom: 5.8rem;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.72rem 1.05rem 0.72rem 1.15rem;
+  border: 1px solid var(--exp07-line);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--exp07-ink-soft);
+  background: transparent;
+  cursor: pointer;
+  transition: color 0.35s ease, border-color 0.35s ease, background 0.35s ease;
+}
+
+.exp07-sysreveal-toggle svg {
+  width: 0.8rem;
+  height: 0.8rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+}
+
+/* State dot: hollow when off, filled when the diagram is up. */
+.exp07-sysreveal-toggle::after {
+  content: '';
+  width: 0.42rem;
+  height: 0.42rem;
+  margin-left: 0.15rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  transition: background 0.35s ease, box-shadow 0.35s ease;
+}
+
+.exp07-sysreveal-toggle:hover,
+.exp07-sysreveal-toggle.is-open {
+  color: var(--exp07-ink);
+  border-color: var(--exp07-line-strong);
+  background: var(--exp07-glass);
+}
+
+.exp07-sysreveal-toggle.is-open::after {
+  background: currentColor;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+}
+
+.exp07-sysreveal-toggle:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.exp07-sysreveal {
+  --dim: 0;
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  font-family: Anybody, sans-serif;
+  transition: opacity 0.55s ease, filter 0.55s ease;
+}
+
+.exp07-sysreveal.is-leaving {
+  opacity: 0;
+  filter: blur(3px);
+}
+
+/* A vignette, not a flat veil: the world stays bright where the form is. */
+.exp07-sysreveal__dim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse 60% 55% at 50% 48%, rgba(14, 12, 26, 0) 0%, rgba(14, 12, 26, 0.2) 70%, rgba(14, 12, 26, 0.42) 100%),
+    linear-gradient(rgba(14, 12, 26, 0.22), rgba(14, 12, 26, 0.22));
+  opacity: var(--dim);
+}
+
+.exp07-sysreveal__svg {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.exp07-sysreveal__line,
+.exp07-sysreveal__tip {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.35)) drop-shadow(0 1px 6px rgba(14, 12, 26, 0.35));
+}
+
+.exp07-sysreveal__tip {
+  stroke-width: 1.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(var(--s, 1));
+}
+
+.exp07-sysreveal__flow {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  opacity: 0;
+}
+
+.exp07-sysreveal__comet,
+.exp07-sysreveal__start {
+  fill: #fff;
+  opacity: 0;
+}
+
+.exp07-sysreveal__node {
+  opacity: 0;
+}
+
+.exp07-sysreveal__nodebody {
+  transform: scale(var(--s, 1));
+}
+
+.exp07-sysreveal__node circle {
+  fill: none;
+  stroke: #fff;
+}
+
+.exp07-sysreveal__node .is-ring {
+  stroke-width: 1.5;
+  fill: rgba(30, 24, 44, 0.22);
+}
+
+.exp07-sysreveal__node .is-halo {
+  stroke: none;
+  fill: #fff;
+  opacity: calc(var(--hit, 0) * 0.28);
+  transform: scale(calc(1.6 + var(--hit, 0) * 0.8));
+}
+
+.exp07-sysreveal__node .is-core {
+  stroke: none;
+  fill: #fff;
+  opacity: calc(var(--hit, 0));
+  transform: scale(calc(0.4 + var(--hit, 0) * 0.6));
+}
+
+.exp07-sysreveal__node .is-ripple {
+  stroke-width: 1;
+  opacity: calc((1 - var(--ripple, 0)) * min(1, var(--ripple, 0) * 12));
+  transform: scale(calc(1 + var(--ripple, 0) * 3.2));
+}
+
+/* Labels: index, then the title wiped in, then the line of text.
+   --pi / --pt / --px run 0 → 1 (set per frame). */
+.exp07-sysreveal__note {
+  --pi: 0;
+  --pt: 0;
+  --px: 0;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  margin: 0;
+  width: max-content;
+  max-width: 17rem;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(12, 10, 24, 0.55), 0 0 18px rgba(12, 10, 24, 0.35), 0 8px 30px rgba(12, 10, 24, 0.4);
+  opacity: 0;
+  will-change: transform;
+}
+
+.exp07-sysreveal__index {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: clamp(1.15rem, 1.85vw, 1.65rem);
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  opacity: var(--pi);
+  transform: translate3d(0, calc((1 - var(--pi)) * 0.6rem), 0);
+}
+
+.exp07-sysreveal__note b {
+  display: block;
+  font-size: clamp(1.02rem, 1.55vw, 1.42rem);
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  line-height: 1.32;
+  text-transform: uppercase;
+  opacity: var(--pt);
+  clip-path: inset(-0.3em calc((1 - var(--pt)) * 100%) -0.3em -0.2em);
+  filter: blur(calc((1 - var(--pt)) * 5px));
+}
+
+.exp07-sysreveal__note em {
+  display: block;
+  margin-top: 0.45rem;
+  font-style: normal;
+  font-weight: 300;
+  font-size: clamp(0.88rem, 1.2vw, 1.1rem);
+  letter-spacing: 0.015em;
+  line-height: 1.4;
+  text-transform: none;
+  color: rgba(255, 255, 255, 0.86);
+  opacity: var(--px);
+  transform: translate3d(0, calc((1 - var(--px)) * 0.45rem), 0);
+}
+
+/* 02: left of its line, right-aligned (the title wipes in from the right). */
+.exp07-sysreveal__note.is-right {
+  text-align: right;
+}
+
+.exp07-sysreveal__note.is-right b {
+  clip-path: inset(-0.3em -0.2em -0.3em calc((1 - var(--pt)) * 100%));
+}
+
+/* 01: one line, centred over the field. */
+.exp07-sysreveal__note.is-inline {
+  max-width: none;
+  text-align: center;
+}
+
+.exp07-sysreveal__note.is-inline .exp07-sysreveal__index,
+.exp07-sysreveal__note.is-inline b {
+  display: inline-block;
+  vertical-align: baseline;
+}
+
+.exp07-sysreveal__note.is-inline .exp07-sysreveal__index {
+  margin: 0 0.85em 0 0;
+}
+
+.exp07-sysreveal__note.is-inline b {
+  letter-spacing: 0.34em;
+}
+
+/* While the diagram is up, quiet what it draws over. */
+.exp07-intro__eyebrow,
+.exp07-intro__desc,
+.exp07-panel__label {
+  transition: opacity 0.6s ease;
+}
+
+.is-sysrevealing .exp07-intro__eyebrow,
+.is-sysrevealing .exp07-intro__desc,
+.is-sysrevealing .exp07-panel__label:first-child {
+  opacity: 0.18;
+  transition: opacity 0.6s ease;
+}
+
+.exp07-say__field {
+  transition: border-color 0.6s ease, box-shadow 0.6s ease;
+}
+
+.exp07-say__field.is-sysreveal {
+  border-color: rgba(255, 255, 255, 0.92);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 0 0 4px rgba(255, 255, 255, 0.06), 0 0 28px rgba(255, 255, 255, 0.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exp07-sysreveal,
+  .exp07-say__field {
+    transition: none;
   }
 }

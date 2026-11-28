@@ -1351,6 +1351,8 @@ export default function CrystalBody({
       entry.age = age
       entry.species = morphType
       entry.snapshot = snapshot
+      /* Form export (transparent PNGs): the body's own scene graph. */
+      entry.group = group
       /* On the archive sheet: what the callouts need to find real places on
          this body (its crystals, its skin as drawn, its centre). */
       entry.specimenCtx =

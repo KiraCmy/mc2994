@@ -4,6 +4,8 @@
  * works where storage is unavailable (private windows, blocked site data).
  */
 
+import { uniqueTitles } from './specimenTitle.js'
+
 export const ARCHIVE_KEY = 'born-another.archive.v1'
 export const ARCHIVE_LIMIT = 60
 
@@ -18,8 +20,18 @@ function defaultStorage() {
 export function loadArchive(storage = defaultStorage()) {
   try {
     const raw = storage?.getItem(ARCHIVE_KEY)
-    const list = raw ? JSON.parse(raw) : []
-    return Array.isArray(list) ? list.filter((e) => e && typeof e.key === 'string') : []
+    const parsed = raw ? JSON.parse(raw) : []
+    const list = Array.isArray(parsed) ? parsed.filter((e) => e && typeof e.key === 'string') : []
+    /* Records kept before lives had names of their own get one now (from
+       their own story), once, and keep it. */
+    if (list.some((e) => !e.title)) {
+      const titles = uniqueTitles(list)
+      list.forEach((e, i) => {
+        e.title = titles[i]
+      })
+      write(list, storage)
+    }
+    return list
   } catch {
     return []
   }
@@ -41,6 +53,9 @@ export function createSpecimen({ fossil, species, seed, generation = 0, environm
   return {
     key: `${fossil?.id ?? species ?? 'life'}-${seed ?? 0}-${generation}-${at.getTime()}`,
     fossilId: fossil?.id ?? null,
+    /* Its own name (set on saving, from how it lived; see specimenTitle.js). */
+    title: null,
+    /* The species, kept for the record. */
     name: fossil?.name ?? 'Unknown life',
     latin: fossil?.latin ?? '',
     appeared: fossil?.appeared ?? '',
@@ -76,6 +91,7 @@ function withoutPictures(specimen, keepRemains) {
 /** Adds a specimen (newest first). Returns { list, saved }. */
 export function saveSpecimen(specimen, storage = defaultStorage()) {
   const rest = loadArchive(storage).filter((e) => e.key !== specimen.key)
+  if (!specimen.title) specimen = { ...specimen, title: uniqueTitles([specimen, ...rest])[0] }
   /* Pictures are the heavy part: if the browser's storage is full, keep the
      record with fewer of them rather than not at all. */
   for (const s of [specimen, withoutPictures(specimen, true), withoutPictures(specimen, false)]) {

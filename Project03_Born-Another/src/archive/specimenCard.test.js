@@ -20,7 +20,8 @@ test('the card states the record, not sample values', () => {
   }
   const d = cardData(entry, '005')
   assert.equal(d.no, '0005')
-  assert.equal(d.name, 'Ammonite')
+  assert.equal(cardData({ ...entry, title: 'Of Rain and Frost' }, '005').name, 'Of Rain and Frost')
+  assert.ok(d.name && !/ammonite/i.test(d.name), 'a record without a title still gets its own name')
   assert.equal(d.latin, 'Ammonoidea')
   assert.equal(d.lifespan, '11 s')
   assert.equal(d.condition, 'Fully crystallized')

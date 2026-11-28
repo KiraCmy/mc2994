@@ -4,6 +4,7 @@
  * falls back to what they do have.
  */
 import { describeEnvironment, formatDuration } from '../playground/finalHabitat/archive.js'
+import { titleOf } from '../playground/finalHabitat/specimenTitle.js'
 
 export function specimenNumber(entries, key) {
   const i = entries.findIndex((e) => e.key === key)
@@ -135,7 +136,7 @@ export function lifeStages(e) {
 
 /** One line for the overview under a specimen. */
 export function overviewLine(e) {
-  const parts = [e.name]
+  const parts = [titleOf(e)]
   if (e.lived != null) parts.push(formatDuration(e.lived))
   const head = parts.join(' · ')
   const words = e.words ?? []

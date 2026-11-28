@@ -27,7 +27,9 @@ import { EXP05_LIFE_SEED } from './finalForm/exploreLifeAdapter.js'
 import { kinCrystalLevel } from './finalHabitat/habitatKin.js'
 import { nearUnderworld } from './finalHabitat/caves.js'
 import SystemView from './finalHabitat/SystemView.jsx'
+import SystemReveal from './finalHabitat/SystemReveal.jsx'
 import { openSpeechSession, speechErrorText, speechRecognitionCtor } from './finalHabitat/speechInput.js'
+import FormExportPanel from './finalHabitat/FormExportPanel.jsx'
 import './finalHabitat/habitat.css'
 
 const START_AGE = 0.64
@@ -418,7 +420,24 @@ export default function Experiment07({ title, description, autoGrow = false, ope
   activeRef.current = active
   const [confirmRestart, setConfirmRestart] = useState(false)
   const [systemOpen, setSystemOpen] = useState(false)
+  const [revealOpen, setRevealOpen] = useState(false)
   const [anatomy, setAnatomy] = useState(null)
+  /* The diagram only exists while a life is selected and the sheet is closed. */
+  useEffect(() => {
+    if (!focusId || (revealed && !lingering)) setRevealOpen(false)
+  }, [focusId, revealed, lingering])
+  /* Kept mounted ~0.55 s after closing so the diagram can fade out. */
+  const revealWant = opening && revealOpen && focusId && !(revealed && !lingering) ? focusId : null
+  const [revealMounted, setRevealMounted] = useState(null)
+  useEffect(() => {
+    if (revealWant) {
+      setRevealMounted(revealWant)
+      return undefined
+    }
+    if (!revealMounted) return undefined
+    const id = window.setTimeout(() => setRevealMounted(null), 560)
+    return () => window.clearTimeout(id)
+  }, [revealWant, revealMounted])
   const probeRef = useRef(null)
   /* Capture the world: the scene as it is now, kept in the album. */
   const [capture, setCapture] = useState({ state: 'idle', n: 0 })
@@ -1081,6 +1100,25 @@ export default function Experiment07({ title, description, autoGrow = false, ope
             {confirmRestart ? 'Begin again? · click to confirm' : 'Start a new world ↺'}
           </button>
         ) : null}
+        {opening && phase !== 'descent' && focusId && !(revealed && !lingering) ? (
+          <button
+            type="button"
+            className={`exp07-sysreveal-toggle${revealOpen ? ' is-open' : ''}`}
+            aria-pressed={revealOpen}
+            disabled={!focusId}
+            title={focusId ? 'Show how language reaches this life' : 'Select a life'}
+            onClick={() => setRevealOpen((v) => !v)}
+          >
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <rect x="1.2" y="1.2" width="5.2" height="5.2" />
+              <rect x="9.6" y="1.2" width="5.2" height="5.2" />
+              <rect x="1.2" y="9.6" width="5.2" height="5.2" />
+              <rect x="9.6" y="9.6" width="5.2" height="5.2" />
+            </svg>
+            System Reveal
+          </button>
+        ) : null}
+        {revealMounted ? <SystemReveal key={revealMounted} leaving={revealMounted !== revealWant} /> : null}
         {opening && phase !== 'descent' && !(revealed && !lingering) ? (
           <SystemView
             open={systemOpen}
@@ -1104,10 +1142,13 @@ export default function Experiment07({ title, description, autoGrow = false, ope
           />
         ) : null}
         {opening && phase !== 'descent' && !(revealed && !lingering) ? (
-          <button type="button" className="exp07-capture" onClick={captureWorld} disabled={capture.state === 'saving'}>
-            <span className="exp07-capture__dot" aria-hidden="true" />
-            Capture the world
-          </button>
+          <div className="exp07-shots">
+            <button type="button" className="exp07-capture" onClick={captureWorld} disabled={capture.state === 'saving'}>
+              <span className="exp07-capture__dot" aria-hidden="true" />
+              Capture the world
+            </button>
+            <FormExportPanel worldRef={worldRef} focusId={focusId} />
+          </div>
         ) : null}
         {capture.state === 'saved' ? <div key={`flash-${capture.n}`} className="exp07-capture-flash" aria-hidden="true" /> : null}
         {capture.state === 'saved' || capture.state === 'error' ? (

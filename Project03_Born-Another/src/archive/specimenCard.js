@@ -12,6 +12,7 @@
  */
 import { finalCondition, lastWords, lifeSpan, lifeStages } from './archiveText.js'
 import { anatomyCallouts } from '../playground/finalHabitat/revealRecord.js'
+import { titleOf } from '../playground/finalHabitat/specimenTitle.js'
 
 export const CARD_W = 800
 export const CARD_H = 1000
@@ -36,7 +37,7 @@ export function cardData(entry, number) {
   const saved = entry?.savedAt ? new Date(entry.savedAt) : null
   return {
     no: digits ? digits.padStart(4, '0') : '—',
-    name: entry?.name ?? 'Unknown life',
+    name: entry ? titleOf(entry) : 'Unknown life',
     latin: entry?.latin || entry?.name || '—',
     lifespan: lifeSpan(entry?.lived),
     env: {
@@ -503,7 +504,7 @@ function drawRecord(ctx, data, assets) {
   /* Name: big and bold, shrunk only if it would not fit. */
   let size = 62
   setFont(ctx, { size, weight: 600 })
-  while (size > 30 && measure(ctx, data.name.toUpperCase(), -0.01, size) > 500) {
+  while (size > 22 && measure(ctx, data.name.toUpperCase(), -0.01, size) > 520) {
     size -= 2
     setFont(ctx, { size, weight: 600 })
   }

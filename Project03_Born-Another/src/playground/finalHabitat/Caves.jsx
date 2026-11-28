@@ -6,6 +6,7 @@ import { cavePose, centreDistance, remainNiches, underworldDepth } from './caves
 import { habitatSurfaceHeight, holeShape, UNDERWORLD, underworldFloor } from './habitatField.js'
 import { createCaveResources } from './caveGeometry.js'
 import { cutOutPixels } from './snapshotCutout.js'
+import { titleOf } from './specimenTitle.js'
 
 const CAVE_FOG = new THREE.Color('#1c1924')
 const MAX_REMAINS = 40
@@ -521,7 +522,7 @@ function KeptRemains({ entries }) {
             <span className="exp07-tag__lead" />
             <span className="exp07-tag__run" />
             <a className="exp07-tag__box" href={`#archive/${encodeURIComponent(shown[near].key)}`}>
-              <span className="exp07-tag__name">{shown[near].name}</span>
+              <span className="exp07-tag__name">{titleOf(shown[near])}</span>
               <span className="exp07-tag__words">{lastWords(shown[near]) ? `“${lastWords(shown[near])}”` : 'no words'}</span>
               <span className="exp07-tag__link">Archive ↗</span>
             </a>

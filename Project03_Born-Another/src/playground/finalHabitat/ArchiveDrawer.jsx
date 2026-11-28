@@ -1,5 +1,6 @@
 import FossilPlate from './FossilPlate.jsx'
 import { describeEnvironment } from './archive.js'
+import { titleOf } from './specimenTitle.js'
 
 /**
  * The viewer's archive of kept specimens (lives they witnessed end).
@@ -28,15 +29,15 @@ export default function ArchiveDrawer({ entries, onClose, onRemove }) {
               <div className="exp07-archive__text">
                 <p className="exp07-archive__no">No. {String(entries.length - i).padStart(3, '0')}</p>
                 <h3>
-                  {e.name}
-                  <span>{e.latin}</span>
+                  {titleOf(e)}
+                  <span>{e.name}{e.latin ? ` · ${e.latin}` : ''}</span>
                 </h3>
                 <p>Lived in {describeEnvironment(e.environment)} water · crystallized {Math.round((e.crystallization ?? 0) * 100)}%</p>
                 <p className="exp07-archive__date">
                   Kept {new Date(e.savedAt).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' })}
                 </p>
               </div>
-              <button type="button" className="exp07-archive__remove" onClick={() => onRemove(e.key)} aria-label={`Remove ${e.name} from the archive`}>
+              <button type="button" className="exp07-archive__remove" onClick={() => onRemove(e.key)} aria-label={`Remove ${titleOf(e)} from the archive`}>
                 Remove
               </button>
             </li>

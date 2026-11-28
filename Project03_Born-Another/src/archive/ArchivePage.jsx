@@ -4,6 +4,7 @@ import SiteHud from '../SiteHud.jsx'
 import { useAutoHideHeader } from '../useAutoHideHeader.js'
 import FossilPlate from '../playground/finalHabitat/FossilPlate.jsx'
 import { loadArchive, removeSpecimen } from '../playground/finalHabitat/archive.js'
+import { titleOf } from '../playground/finalHabitat/specimenTitle.js'
 import { ALBUM_EVENT, countCaptures } from '../playground/finalHabitat/album.js'
 import AlbumView from './AlbumView.jsx'
 import ArchiveBackdrop from './ArchiveBackdrop.jsx'
@@ -152,7 +153,7 @@ export default function ArchivePage({ modeId, onSelectMode }) {
 function Remains({ entry, className = '', style }) {
   return (
     <span className={`arc-remains ${entry.image ? '' : 'arc-remains--plate'} ${className}`} style={style}>
-      {entry.image ? <img src={entry.image} alt={`The remains of this ${entry.name}`} /> : <FossilPlate id={entry.fossilId ?? 'ammonite'} />}
+      {entry.image ? <img src={entry.image} alt={`The remains of ${titleOf(entry)}, a ${entry.name}`} /> : <FossilPlate id={entry.fossilId ?? 'ammonite'} />}
     </span>
   )
 }
@@ -178,8 +179,8 @@ function Overview({ entries, missing }) {
                   <span className="arc-cell__stage">
                     <Remains entry={e} className="arc-cell__remains" style={{ '--arc-scale': pose.scale }} />
                   </span>
-                  <span className="arc-cell__name">{e.name}</span>
-                  <span className="arc-cell__meta">No. {no}</span>
+                  <span className="arc-cell__name">{titleOf(e)}</span>
+                  <span className="arc-cell__meta">No. {no} · {e.name}</span>
                 </a>
               </li>
             )
@@ -244,7 +245,7 @@ function SpecimenView({ entry, number, onRemove }) {
             type="button"
             className="arc-cardpage__link"
             onClick={() => {
-              if (window.confirm(`Remove ${entry.name}, No. ${number} from your archive? This cannot be undone.`)) onRemove(entry.key)
+              if (window.confirm(`Remove ${titleOf(entry)}, No. ${number} from your archive? This cannot be undone.`)) onRemove(entry.key)
             }}
           >
             Remove

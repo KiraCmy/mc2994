@@ -13,6 +13,6 @@ test('effects, last words, numbering and old records', () => {
   assert.deepEqual(effectLabels({ applied: false }), ['Not understood'])
   assert.equal(lastWords({ words: [{ text: 'a' }, { text: 'b' }] }).text, 'b')
   assert.equal(specimenNumber([{ key: 'c' }, { key: 'b' }, { key: 'a' }], 'c'), '003')
-  const old = { name: 'Ammonite', environment: { temperature: 0.3, moisture: 0.8, turbulence: 0.1 } }
-  assert.equal(overviewLine(old), 'Ammonite. Lived in cold, wet, still water.')
+  const old = { title: 'Hushed Pearl', name: 'Ammonite', environment: { temperature: 0.3, moisture: 0.8, turbulence: 0.1 } }
+  assert.equal(overviewLine(old), 'Hushed Pearl. Lived in cold, wet, still water.')
 })

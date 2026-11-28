@@ -7,6 +7,7 @@ import FocusStudio, { ViewCapture } from './FocusStudio.jsx'
 import { resolveRenderDpr, STUDIES_MAX_PIXELS } from '../../renderBudget.js'
 import { syncAgeClock } from '../../ageClock.js'
 import { cutOutPixels } from './snapshotCutout.js'
+import FormExporter from './FormExporter.jsx'
 import { specimenAnchors, specimenBox } from './specimenAnchors.js'
 import CrystalBody from './CrystalBody.jsx'
 import ExploreLifeScatter from '../finalForm/ExploreLifeScatter.jsx'
@@ -328,7 +329,14 @@ function SnapshotTaker({ world }) {
   useEffect(() => {
     const w = world.current
     w.snapshotQueue = []
-    w.requestSnapshot = (id, px = 360) => new Promise((resolve) => w.snapshotQueue.push({ id, px, resolve }))
+    /* Archive pictures: the life rendered alone on a clean transparent
+       background (FormExporter), framed as before (half-height 1.55 × radius).
+       Falls back to the old crop + colour key if that renderer is missing. */
+    const cropSnapshot = (id, px) => new Promise((resolve) => w.snapshotQueue.push({ id, px, resolve }))
+    w.requestSnapshot = (id, px = 360) =>
+      w.requestFormImage
+        ? w.requestFormImage({ id, px: Math.min(1024, px * 2), scale: 1.55, thumb: px })
+        : cropSnapshot(id, px)
     /* The whole scene as it is this frame (the 3D canvas only: no page text). */
     w.requestFrame = (maxW = 2400) => new Promise((resolve) => w.snapshotQueue.push({ frame: true, maxW, resolve }))
     return () => {
@@ -633,6 +641,7 @@ function HabitatScene({
       {world ? <FocusRig world={world} overlayRef={overlayRef} /> : null}
       <HabitatPost bloomStrength={layers?.bloom === false ? 0 : 0.12} world={world} />
       {world ? <SnapshotTaker world={world} /> : null}
+      {world ? <FormExporter world={world} /> : null}
     </WebGLCanvas>
   )
 }
