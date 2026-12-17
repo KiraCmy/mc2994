@@ -53,7 +53,7 @@ Also built:
 | `src/components/` | Control panel, maps, 3D scenes, auth, export menu |
 | `src/export/exportTerrain.js` | Mesh / image download |
 | `src/firebase.js`, `src/services/` | Auth and saved configs |
-| [`STYLE-GUIDE.md`](../STYLE-GUIDE.md) (repo root) | Visual language for this app |
+| [`STYLE-GUIDE.md`](STYLE-GUIDE.md) | Visual language for this app |
 
 Shader practice for this project is written in [docs/notes/tutorials/Shader/02-shader-studies_noised_lab.md](../docs/notes/tutorials/Shader/02-shader-studies_noised_lab.md) (Studies 01–06: uniform color, height gradient, interpolation, slope, Fresnel, vertex displacement). Voxel notes are in [`docs/notes/tutorials/Voxel/`](../docs/notes/tutorials/Voxel). Firebase steps are in [`docs/notes/tutorials/Firebase_NoiseLab.md`](../docs/notes/tutorials/Firebase_NoiseLab.md).
 
@@ -73,7 +73,7 @@ Noise Lab still generates a **world you keep adjusting**. Born Another changes t
 
 ---
 
-Curl-noise instrument: shared 2D map drives a 3D world. Tabbed views on one address. UI follows `STYLE-GUIDE.md`.
+Curl-noise instrument: shared 2D map drives a 3D world. Tabbed views on one address. UI follows [`STYLE-GUIDE.md`](STYLE-GUIDE.md).
 
 ## Run
 

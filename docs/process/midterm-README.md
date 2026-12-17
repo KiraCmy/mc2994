@@ -118,7 +118,7 @@ Also built:
 | `src/components/` | Control panel, maps, 3D scenes, auth, export menu |
 | `src/export/exportTerrain.js` | Mesh / image download |
 | `src/firebase.js`, `src/services/` | Auth and saved configs |
-| `STYLE-GUIDE.md` (repo root) | Visual language for this app |
+| `STYLE-GUIDE.md` (now in `Project02_Noise-Lab/`) | Visual language for this app |
 
 Shader practice for this project is written in `docs/tutorials/Shader/02-shader-studies_noised_lab.md` (Studies 01–06: uniform color, height gradient, interpolation, slope, Fresnel, vertex displacement). Voxel notes are in `docs/tutorials/Voxel/`. Firebase steps are in `docs/tutorials/Firebase_NoiseLab.md`.
 
