@@ -207,4 +207,8 @@ Nothing changes shape after death. The body only falls and petrifies.
 
 **Limits.** The Archive is per browser: it doesn't sync between devices, and clearing site data deletes it. The world itself is not saved: reloading the page starts a new world (the kept remains stay).
 
-> **TODO(author):** Add an Archive card screenshot (`#archive/<key>`) after keeping one life. Suggested path: `docs/assets/image/final/05-archive-card.png`.
+<img src="assets/image/final/05-archive-card.png" width="360" alt="Archive card">
+
+<sub>An Archive card (`#archive/<key>`): a name drawn from the life's own story ("Dew-heavy Glass"), species, lifespan, average water, final condition, a life timeline and the last words said into its water. Captured from a local test run in which AGE was moved forward by hand, so the lifespan is short; without GPU rendering, the remains cut-out was not captured and the glow placeholder shows instead.</sub>
+
+> **TODO(author):** Replace `docs/assets/image/final/05-archive-card.png` with a card exported from your own run (**EXPORT CARD** on the card page). Keep the same file name, and then shorten the caption above.

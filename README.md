@@ -54,9 +54,11 @@ This repository documents the computational design research behind the final pie
 | wait | the form freezes, the life dies, coils and sinks to the sand |
 | keep its remains | they are named from the life's own story and added to the Archive and the cavern |
 
-| Arrival | Crystallizing | Remains | Underworld |
-|---|---|---|---|
-| ![](docs/assets/image/final/01-arrival.jpg) | ![](docs/assets/image/final/04-crystallizing.jpg) | ![](docs/assets/image/final/05-remains.jpg) | ![](docs/assets/image/final/06-underworld-cave.jpg) |
+| Arrival | Crystallizing | Remains | Underworld | Archive card |
+|---|---|---|---|---|
+| ![](docs/assets/image/final/01-arrival.jpg) | ![](docs/assets/image/final/04-crystallizing.jpg) | ![](docs/assets/image/final/05-remains.jpg) | ![](docs/assets/image/final/06-underworld-cave.jpg) | ![](docs/assets/image/final/05-archive-card.png) |
+
+<!-- TODO(author): replace docs/assets/image/final/05-archive-card.png with a card exported from your own run (Archive → a kept life → EXPORT CARD), so it shows the remains cut-out and a full lifespan. Keep the same file name. -->
 
 ## Repository structure
 
