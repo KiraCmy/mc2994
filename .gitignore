@@ -1,0 +1,32 @@
+# Dependencies and builds
+node_modules/
+dist/
+dist-ssr/
+
+# Secrets: never commit real keys
+.env
+.env.*
+!.env.example
+*.local
+
+# OS / editor
+.DS_Store
+.obsidian/
+.vscode/
+.idea/
+
+# Local working copies kept out of the submission
+app/
+Project03_Born-Another/_to_delete/
+Project03_Born-Another/_backup_*/
+Project02_Noise-Lab/.agents/
+Project02_Noise-Lab/.claude/
+Project02_Noise-Lab/.firebase/
+Project03_Born-Another/.firebase/
+
+# Empty / stray files at the root (kept locally)
+/2026-09-29.md
+/Project03_Born-Another.md
+/Untitled.canvas
+/package-lock.json
+/src/
