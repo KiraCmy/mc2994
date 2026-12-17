@@ -26,9 +26,6 @@ const WorldFinalPage = lazy(() =>
 const ArchivePage = lazy(() =>
   import('./archive/index.js').then((mod) => ({ default: mod.ArchivePage })),
 )
-const MemoryLabPage = lazy(() =>
-  import('./memoryLab/index.js').then((mod) => ({ default: mod.MemoryLabPage })),
-)
 import { ScatterField, INITIAL_SCATTER } from './scatter/index.js'
 import { PathField, INITIAL_PATH } from './path/index.js'
 import { ParticleField, INITIAL_PARTICLE } from './particle/index.js'
@@ -608,13 +605,12 @@ export default function App() {
     function onKeyDown(event) {
       if (event.code !== 'Space' && event.key !== ' ') return
       if (event.repeat) return
-      // Concept / System / Playground / World Final / Memory Lab keep Space for native scrolling; World owns its own clock.
+      // Concept / System / Playground / World Final keep Space for native scrolling; World owns its own clock.
       if (
         modeIdRef.current === 'concept' ||
         modeIdRef.current === 'system' ||
         modeIdRef.current === 'playground' ||
         modeIdRef.current === 'world-final' ||
-        modeIdRef.current === 'memory-lab' ||
         modeIdRef.current === 'worldv2'
       ) {
         return
@@ -831,16 +827,6 @@ export default function App() {
       <main className="stage">
         <Suspense fallback={null}>
           <ArchivePage modeId={modeId} onSelectMode={selectMode} />
-        </Suspense>
-      </main>
-    )
-  }
-
-  if (modeId === 'memory-lab') {
-    return withWorld(
-      <main className="stage">
-        <Suspense fallback={null}>
-          <MemoryLabPage modeId={modeId} onSelectMode={selectMode} />
         </Suspense>
       </main>
     )

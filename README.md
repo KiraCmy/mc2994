@@ -78,7 +78,7 @@ mc2994/
         ├── playground/            Experiments 01–07
         │   └── finalHabitat/      World Final systems
         ├── worldFinal/            World Final page
-        └── …                      Concept, Studies, System, World V2, Memory Lab, Archive
+        └── …                      Concept, Studies, System, World V2, Archive
 ```
 
 ## Run it locally

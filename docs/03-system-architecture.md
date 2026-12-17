@@ -94,7 +94,6 @@ World Final is one route in a single-page React app with hash routing (`src/mode
 | World | `#world` | World V2 and the Life Engine (midterm) |
 | Playground | `#playground` | Experiments 01–06 |
 | **World Final** | `#world-final` | **The final piece** (Experiment 07) |
-| Memory Lab | `#memory-lab` | A memory text turned into world parameters (side study) |
 | Archive | `#archive`, `#archive/<key>` | Kept remains |
 
 **Stack.** React 19, @react-three/fiber 9, drei 10, three r186, Vite 8 and oxlint, hosted on Firebase Hosting.

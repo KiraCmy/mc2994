@@ -6,7 +6,6 @@ export const MODES = [
   { id: 'worldv2', label: 'World' },
   { id: 'playground', label: 'Playground' },
   { id: 'world-final', label: 'World Final' },
-  { id: 'memory-lab', label: 'Memory Lab' },
   { id: 'archive', label: 'Archive' },
 ]
 
@@ -53,16 +52,9 @@ export function parseAppRoute(hash = '') {
     token === 'playground' ||
     token === 'world-final' ||
     token === 'worldfinal' ||
-    token === 'memory-lab' ||
-    token === 'archive' ||
-    token === 'memorylab'
+    token === 'archive'
   ) {
-    const modeId =
-      token === 'memorylab'
-        ? 'memory-lab'
-        : token === 'worldfinal'
-          ? 'world-final'
-          : token
+    const modeId = token === 'worldfinal' ? 'world-final' : token
     return {
       modeId,
       studyId: null,
@@ -80,7 +72,6 @@ export function parseAppRoute(hash = '') {
 export function appRouteHash(modeId, studyId) {
   if (modeId === 'worldv2') return '#world'
   if (modeId === 'world-final') return '#world-final'
-  if (modeId === 'memory-lab') return '#memory-lab'
   /* The archive keeps its own sub-path (#archive/<specimen>). */
   if (modeId === 'archive') {
     const current = typeof window === 'undefined' ? '' : window.location.hash

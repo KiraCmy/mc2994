@@ -33,7 +33,6 @@ The site is organised as an exhibition. World Final is the main work, and the ot
 | World | `#world` | World V2: the organism as an explorable world, driven by the Life Engine |
 | Playground | `#playground` | Experiments 01–07, the route to World Final |
 | **World Final** | `#world-final` | **The final piece** |
-| Memory Lab | `#memory-lab` | A memory text turned into a signature that sets world parameters |
 | Archive | `#archive`, `#archive/<key>` | The Life Archive of kept remains |
 
 The Playground experiments, in order:
@@ -68,7 +67,6 @@ The dev server runs at **http://127.0.0.1:5173**. It binds to IPv4 on purpose, b
 | World V2 | http://127.0.0.1:5173/#world |
 | Playground | http://127.0.0.1:5173/#playground |
 | **World Final** | **http://127.0.0.1:5173/#world-final** |
-| Memory Lab | http://127.0.0.1:5173/#memory-lab |
 | Archive | http://127.0.0.1:5173/#archive (one life: `#archive/<key>`) |
 
 Other scripts:
@@ -163,7 +161,6 @@ Project03_Born-Another/
 │   ├── playground/              Experiments 01–07
 │   │   └── finalHabitat/        World Final systems
 │   ├── worldFinal/              World Final page
-│   ├── memoryLab/               Memory Lab
 │   └── archive/                 Life Archive pages
 └── .env.example                 interpreter settings, no keys
 ```
