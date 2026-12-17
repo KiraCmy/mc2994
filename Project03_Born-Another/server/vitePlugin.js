@@ -36,7 +36,11 @@ export function interpretApi(env) {
       server.config.logger.info(`  ➜  Language interpreter: ${c.provider} / ${c.model}${c.needsKey && !c.apiKey ? `  (no ${c.keyEnv} — using ${c.fallback} fallback)` : ''}`)
       mount(server)
     },
-    configurePreviewServer: mount,
+    /* Mount without returning anything: a returned function would be run
+       by Vite as a post hook and crash the preview server. */
+    configurePreviewServer(server) {
+      mount(server)
+    },
   }
 }
 
