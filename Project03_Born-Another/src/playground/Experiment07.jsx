@@ -207,12 +207,17 @@ function SayForm({ reply, onSend }) {
 
   useEffect(() => () => sessionRef.current?.cancel(), [])
 
+  const sendOnEnd = useRef(false)
+
   const onSubmit = (event) => {
     event.preventDefault()
-    sessionRef.current?.cancel()
-    sessionRef.current = null
-    setListening(false)
     setSpeechNote('')
+    if (sessionRef.current) {
+      /* Let the listener flush its last words, then send those. */
+      sendOnEnd.current = true
+      sessionRef.current.stop()
+      return
+    }
     if (onSend(message)) setMessage('')
   }
 
@@ -223,7 +228,12 @@ function SayForm({ reply, onSend }) {
       onEnd: (text) => {
         sessionRef.current = null
         setListening(false)
-        if (text && onSend(text)) setMessage('')
+        if (sendOnEnd.current) {
+          sendOnEnd.current = false
+          if (text && onSend(text)) setMessage('')
+          return
+        }
+        if (text) setMessage(text)
       },
       onError: (code) => setSpeechNote(speechErrorText(code)),
     })
@@ -243,8 +253,10 @@ function SayForm({ reply, onSend }) {
   }
 
   const onMic = () => {
-    if (sessionRef.current) sessionRef.current.stop()
-    else startListening()
+    if (sessionRef.current) {
+      sendOnEnd.current = false
+      sessionRef.current.stop()
+    } else startListening()
   }
 
   return (
@@ -265,7 +277,7 @@ function SayForm({ reply, onSend }) {
           id="exp07-say-input"
           type="text"
           autoComplete="off"
-          placeholder={listening ? 'Listening…' : 'Tell it something, or tap the mic…'}
+          placeholder={listening ? 'Listening… send when you are done' : 'Tell it something, or tap the mic…'}
           value={message}
           onChange={(event) => {
             if (sessionRef.current) {
@@ -290,8 +302,8 @@ function SayForm({ reply, onSend }) {
           type="button"
           className={`exp07-say__mic${listening ? ' is-listening' : ''}${canSpeak ? '' : ' is-unavailable'}`}
           aria-pressed={listening}
-          aria-label={listening ? 'Stop and send' : 'Speak to it'}
-          title={canSpeak ? (listening ? 'Stop and send' : 'Speak to it') : 'This browser cannot hear speech'}
+          aria-label={listening ? 'Stop listening' : 'Speak to it'}
+          title={canSpeak ? (listening ? 'Stop listening' : 'Speak to it') : 'This browser cannot hear speech'}
           onClick={onMic}
         >
           <svg viewBox="0 0 24 24" aria-hidden="true">

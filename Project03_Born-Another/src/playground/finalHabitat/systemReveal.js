@@ -15,6 +15,9 @@
  *   label to the left of the line (clear of the buttons above the panel). It
  *   carries on up, turns along the top and points left at 03 (upper left).
  *   From 03's node it drops and turns right into the body, ending at 04.
+ *   Each note is a narrow column. 04 sits beside its node only when that
+ *   column stops short of 02; otherwise it moves above 02, so the four
+ *   notes never cover one another. A long title wraps inside the column.
  *
  * Pure: no DOM, no clock. Positions and label sizes come from the caller.
  */
@@ -207,6 +210,20 @@ function fractionAlong(points, p) {
 
 const NODE_GAP = 9 // the line stops this far from a node's centre
 const LABEL_GAP = 26 // node centre → label's left edge
+/* A note column. Wide enough for the longest title word at the reveal's
+   type size; narrow enough that 02 and 04 can sit apart. */
+const NOTE_COL = 240
+const NOTE_PAD = 18
+
+function separated(a, b, pad) {
+  return a.x + a.w + pad <= b.x || b.x + b.w + pad <= a.x || a.y + a.h + pad <= b.y || b.y + b.h + pad <= a.y
+}
+
+function noteFits(box, obstacles, width, height, pad = NOTE_PAD) {
+  if (box.x < 12 || box.y < 8) return false
+  if (box.x + box.w > width - 10 || box.y + box.h > height - 8) return false
+  return obstacles.every((o) => separated(box, o, pad))
+}
 
 /**
  * Anchors, paths and label positions for one frame.
@@ -244,10 +261,13 @@ export function layoutReveal({ width, height, field, env, intro = null, introTit
   let parY = env.top + par.anchor
   parY = Math.max(parY, envY + 72)
   parY = Math.min(parY, fieldY - 160)
-  /* Right-aligned, ending just left of the line. */
-  const parLabel = { x: colX - LABEL_GAP + 4 - par.w, y: parY - par.anchor }
+  /* Right-aligned, ending just left of the line. The column cap is what
+     gets drawn; a measured box wider than that would run back into 04. */
+  const parRight = colX - LABEL_GAP + 4
+  const parW = Math.min(par.w, NOTE_COL)
+  const parLabel = { x: parRight - parW, y: parY - par.anchor, align: 'right' }
 
-  /* 04: in the body, a little left of its centre; label over the body. */
+  /* 04: in the body, a little left of its centre. */
   const center = organism && Number.isFinite(organism.x) ? organism : null
   let morph = null
   if (center) {
@@ -256,7 +276,57 @@ export function layoutReveal({ width, height, field, env, intro = null, introTit
     morph = { x, y }
   }
   const mor = size('morphology')
-  const morLabel = morph ? { x: morph.x + LABEL_GAP - 4, y: morph.y - mor.anchor } : null
+  const envBox = { x: envLabel.x, y: envLabel.y, w: Math.min(envSize.w, NOTE_COL), h: envSize.h }
+  const langBox = { x: langLabel.x, y: langLabel.y, w: lang.w, h: lang.h }
+  const parBox = { x: parLabel.x, y: parLabel.y, w: parW, h: par.h }
+  let morLabel = null
+  let morMax = NOTE_COL
+  if (morph) {
+    const besideX = morph.x + LABEL_GAP - 4
+    const room = parLabel.x - NOTE_PAD - besideX
+    const obstacles = [envBox, langBox, parBox]
+    const candidates = []
+    /* Beside the node, title on the node — only when a full column fits
+       between the node and 02. The cap stays NOTE_COL so wrapping (and
+       the measured height) doesn't flip the choice next frame. */
+    if (room >= NOTE_COL) {
+      const w = Math.min(mor.w, NOTE_COL)
+      candidates.push({ x: besideX, y: morph.y - mor.anchor, w, align: 'left', cap: NOTE_COL })
+    }
+    /* Above 02's block, so a tall title stacks instead of crossing it. */
+    {
+      const w = Math.min(mor.w, NOTE_COL)
+      const y = Math.min(morph.y - mor.h - NOTE_PAD, parLabel.y - mor.h - NOTE_PAD)
+      candidates.push({ x: besideX, y, w, align: 'left', cap: NOTE_COL })
+    }
+    /* Left of the node, right edge toward the body. */
+    {
+      const w = Math.min(mor.w, NOTE_COL)
+      candidates.push({
+        x: Math.max(16, morph.x - LABEL_GAP - w),
+        y: morph.y - mor.h - NOTE_PAD,
+        w,
+        align: 'right',
+        cap: NOTE_COL,
+      })
+    }
+    /* Below the node, still above the input note and left of 02. */
+    {
+      const w = Math.min(mor.w, NOTE_COL)
+      const y = Math.min(morph.y + 22, langLabel.y - mor.h - NOTE_PAD)
+      candidates.push({
+        x: Math.max(16, Math.min(besideX, parLabel.x - NOTE_PAD - w)),
+        y,
+        w,
+        align: 'left',
+        cap: NOTE_COL,
+      })
+    }
+    const chosen = candidates.find((c) => noteFits({ x: c.x, y: c.y, w: c.w, h: mor.h }, obstacles, width, height))
+    const place = chosen ?? candidates[1]
+    morLabel = { x: place.x, y: place.y, align: place.align }
+    morMax = place.cap
+  }
 
   /* Lines. */
   const swing = Math.min(130, (colX - start.x) * 0.6, (fieldY - parY) * 0.4)
@@ -294,11 +364,12 @@ export function layoutReveal({ width, height, field, env, intro = null, introTit
       environment: envLabel,
       morphology: morLabel,
     },
-    /* Labels other than 01 may not run past these (px). */
+    /* Labels other than 01 wrap inside a column instead of running into
+       the next note. */
     maxWidth: {
-      parameters: Math.max(180, Math.min(320, colX - 60 - (morph ? morph.x + 40 : 0))),
-      environment: Math.max(160, colX - 90 - envLabel.x),
-      morphology: morph ? Math.max(160, colX - 40 - morLabel.x) : 240,
+      parameters: NOTE_COL,
+      environment: Math.max(168, Math.min(NOTE_COL, colX - 80 - envLabel.x)),
+      morphology: morMax,
     },
   }
 }

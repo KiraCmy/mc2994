@@ -211,6 +211,7 @@ export default function SystemReveal({ leaving = false }) {
         const max = L.maxWidth[note.id]
         if (max) el.style.maxWidth = `${Math.round(max)}px`
         el.style.opacity = '1'
+        el.classList.toggle('is-right', place.align === 'right')
         el.style.transform = `translate3d(${Math.round(place.x)}px, ${Math.round(place.y)}px, 0)`
         const p = labelProgress(elapsed, note.id)
         el.style.setProperty('--pi', p.index.toFixed(3))

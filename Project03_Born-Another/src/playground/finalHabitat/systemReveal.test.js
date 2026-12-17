@@ -59,6 +59,34 @@ test('layout follows the loop: field → panel edge → top left → body', () =
   for (const key of ['parameters', 'environment', 'morphology']) assert.ok(L.paths[key].startsWith('M '))
 })
 
+function drawnBox(layout, id, measured) {
+  const place = layout.labels[id]
+  const w = Math.min(measured.w, layout.maxWidth[id] ?? measured.w)
+  return { id, x: place.x, y: place.y, w, h: measured.h }
+}
+
+function boxesOverlap(a, b) {
+  return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y
+}
+
+test('the four notes stay apart, including when the titles measure very wide', () => {
+  const wide = {
+    language: { w: 460, h: 58, anchor: 14 },
+    parameters: { w: 520, h: 130, anchor: 38 },
+    environment: { w: 500, h: 130, anchor: 38 },
+    morphology: { w: 540, h: 130, anchor: 38 },
+  }
+  for (const measured of [sizes, wide]) {
+    const L = layoutReveal({ ...desktop, sizes: measured })
+    const boxes = ['language', 'parameters', 'environment', 'morphology'].map((id) => drawnBox(L, id, measured[id]))
+    for (let i = 0; i < boxes.length; i++) {
+      for (let j = i + 1; j < boxes.length; j++) {
+        assert.equal(boxesOverlap(boxes[i], boxes[j]), false, `${boxes[i].id} overlaps ${boxes[j].id}`)
+      }
+    }
+  }
+})
+
 test('no body: no line into it', () => {
   const L = layoutReveal({ ...desktop, organism: null })
   assert.equal(L.nodes.morphology, null)

@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { createSpeechSession, speechErrorText, speechRecognitionCtor, transcriptFromResults } from './speechInput.js'
+import { appendTranscript, createSpeechSession, speechErrorText, speechRecognitionCtor, transcriptFromResults } from './speechInput.js'
 
 test('a result list joins final words and any still-forming words', () => {
   const heard = transcriptFromResults([
@@ -37,7 +37,36 @@ test('a stopped session ends with the latest transcript', () => {
   assert.deepEqual(updates, ['warm', 'warm rain'])
   assert.deepEqual(ends, ['warm rain'])
   assert.equal(rec.interimResults, true)
-  assert.equal(rec.continuous, false)
+  assert.equal(rec.continuous, true)
+})
+
+test('a pause keeps the words and does not finish the session', () => {
+  const rec = fakeRecognition()
+  const ends = []
+  const session = createSpeechSession(rec, { onEnd: (text) => ends.push(text) })
+  session.start()
+  rec.onresult({ results: [{ isFinal: true, 0: { transcript: 'warm rain' } }] })
+  rec.onend()
+  assert.deepEqual(ends, [])
+  assert.equal(rec.starts, 2)
+  rec.onresult({ results: [{ isFinal: true, 0: { transcript: 'on the dune' } }] })
+  session.stop()
+  assert.deepEqual(ends, ['warm rain on the dune'])
+})
+
+test('a later result that already contains the kept phrase is not repeated', () => {
+  assert.equal(appendTranscript('warm rain', 'warm rain on the dune'), 'warm rain on the dune')
+  assert.equal(appendTranscript('warm rain', 'on the dune'), 'warm rain on the dune')
+})
+
+test('the more confident alternative is the one kept', () => {
+  const heard = transcriptFromResults([{
+    isFinal: true,
+    length: 2,
+    0: { transcript: 'see', confidence: 0.2 },
+    1: { transcript: 'sea', confidence: 0.9 },
+  }])
+  assert.equal(heard.text, 'sea')
 })
 
 test('cancelling drops whatever was heard', () => {
@@ -63,7 +92,10 @@ test('silence and abort stay quiet; a blocked microphone is explained', () => {
 function fakeRecognition() {
   return {
     lang: '',
-    start() {},
+    starts: 0,
+    start() {
+      this.starts += 1
+    },
     stop() {
       this.onend?.()
     },
