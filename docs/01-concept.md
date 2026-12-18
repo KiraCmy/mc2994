@@ -6,7 +6,6 @@
 
 Born Another is a procedural underwater world where the viewer can't design a life, only the water it lives in. Each life grows, records what happened to it, crystallizes, dies, and can be kept.
 
-> **TODO(author):** Confirm or rewrite this one-line description. A suggested alternative: *"Born Another explores how humans encounter, influence and remember finite digital life within a procedural environment."*
 
 ## Where it started: *Blade Runner* (1982)
 
