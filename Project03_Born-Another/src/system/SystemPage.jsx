@@ -2,6 +2,7 @@ import architecturalDesignDiagram from '../assets/architectural-design-diagram.p
 import conceptLifecycleDiagram from '../assets/concept-lifecycle-diagram.png'
 import conceptLifecycleDiagram02 from '../assets/concept-lifecycle-diagram-02.png'
 import crystalGrowthGrammarDiagram from '../assets/crystal-growth-grammar-diagram.png'
+import worldFinalMappingSheet from '../assets/world-final-mapping-sheet.jpg'
 import SiteHud from '../SiteHud.jsx'
 import { useAutoHideHeader } from '../useAutoHideHeader.js'
 import './system.css'
@@ -99,7 +100,11 @@ export default function SystemPage({ header }) {
 
       <main className="system-page__content" ref={scrollerRef}>
         <div className="system-page__intro">
-          <p>Procedural living-world system</p>
+          <p>
+            Procedural living-world system
+            <br />
+            Midterm · October 2026
+          </p>
           <h1>
             Shaped by rules.
             <br />
@@ -183,6 +188,35 @@ export default function SystemPage({ header }) {
                   </li>
                 ))}
               </ol>
+            </div>
+          </section>
+
+          <section
+            className="system-page__section"
+            style={{ borderTop: '1px solid rgba(23, 24, 23, 0.2)' }}
+          >
+            <span>06</span>
+            <div>
+              <h2>World Final System — Language → Environment → Crystallization</h2>
+              <p>
+                Sections 01–05 show the system at the midterm. This sheet is the system as built
+                for World Final: how words shift the water, how the water shapes the body, and
+                what it becomes. It also runs live in World Final (System view and System Reveal),
+                and is documented in the{' '}
+                <a href="https://github.com/KiraCmy/mc2994" target="_blank" rel="noreferrer">
+                  GitHub repository
+                </a>
+                .
+              </p>
+            </div>
+            <div className="system-page__diagrams">
+              <img
+                className="system-page__diagram"
+                src={worldFinalMappingSheet}
+                alt="World Final system: language is read into temperature, moisture and turbulence, which shape the body's form and its crystallization, until the remains are kept."
+                loading="lazy"
+                decoding="async"
+              />
             </div>
           </section>
         </div>

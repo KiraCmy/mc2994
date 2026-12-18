@@ -57,6 +57,9 @@ flowchart TB
 ```
 <sub>Implementation diagram drawn from the source code. The arrows are the real dependencies; there are no arrows back from the body to the water.</sub>
 
+![Language → Environment → Crystallization mapping sheet](assets/image/final/language-environment-crystallization.jpg)
+<sub>The same system as a design sheet (November 2026): how words shift the water, how the water shapes the form and its crystals, and what remains. It is also shown at the end of the website's System page (`#system`, section 06).</sub>
+
 **Reading the diagram.**
 - **One shared state, many readers.** The water (T, M, U) is the hub. The body's morph, its crystallization, its history and the atmosphere all read it. None of them write back to it.
 - **One internal feedback.** Crystallization freezes the morph: the higher the crystal level, the less the form follows the water (`open = 1 − smooth(0.35, 0.6, level)`).
@@ -90,7 +93,7 @@ World Final is one route in a single-page React app with hash routing (`src/mode
 |---|---|---|
 | Concept | `#concept` | Statement of intent |
 | Studies | `#shader` `#scatter` `#path` `#particle` `#explore` `#lsystem` `#material` | Technical studies on one organism |
-| System | `#system` | Architecture and crystal-growth diagrams (midterm) |
+| System | `#system` | Architecture and crystal-growth diagrams (midterm, 01–05) and the World Final mapping sheet (06) |
 | Midterm | `#world` | World V2 and the Life Engine (the midterm world) |
 | Playground | `#playground` | Experiments 01–06 |
 | **World Final** | `#world-final` | **The final piece** (Experiment 07) |
