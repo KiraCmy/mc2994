@@ -3,7 +3,7 @@ export const MODES = [
   { id: 'concept', label: 'Concept' },
   { id: 'studies', label: 'Studies' },
   { id: 'system', label: 'System' },
-  { id: 'worldv2', label: 'World' },
+  { id: 'worldv2', label: 'Midterm' },
   { id: 'playground', label: 'Playground' },
   { id: 'world-final', label: 'World Final' },
   { id: 'archive', label: 'Archive' },

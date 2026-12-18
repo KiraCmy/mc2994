@@ -91,7 +91,7 @@ World Final is one route in a single-page React app with hash routing (`src/mode
 | Concept | `#concept` | Statement of intent |
 | Studies | `#shader` `#scatter` `#path` `#particle` `#explore` `#lsystem` `#material` | Technical studies on one organism |
 | System | `#system` | Architecture and crystal-growth diagrams (midterm) |
-| World | `#world` | World V2 and the Life Engine (midterm) |
+| Midterm | `#world` | World V2 and the Life Engine (the midterm world) |
 | Playground | `#playground` | Experiments 01–06 |
 | **World Final** | `#world-final` | **The final piece** (Experiment 07) |
 | Archive | `#archive`, `#archive/<key>` | Kept remains |

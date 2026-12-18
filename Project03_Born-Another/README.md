@@ -30,7 +30,7 @@ The site is organised as an exhibition. World Final is the main work, and the ot
 | Concept | `#concept` | The statement of intent: artificial life with a built-in end |
 | Studies | `#shader` `#scatter` `#path` `#particle` `#explore` `#lsystem` `#material` | Technical studies, all run on one shared organism |
 | System | `#system` | Architecture and crystal-growth diagrams |
-| World | `#world` | World V2: the organism as an explorable world, driven by the Life Engine |
+| Midterm | `#world` | World V2 (the midterm world): the organism as an explorable world, driven by the Life Engine |
 | Playground | `#playground` | Experiments 01–07, the route to World Final |
 | **World Final** | `#world-final` | **The final piece** |
 | Archive | `#archive`, `#archive/<key>` | The Life Archive of kept remains |
@@ -64,7 +64,7 @@ The dev server runs at **http://127.0.0.1:5173**. It binds to IPv4 on purpose, b
 | Concept | http://127.0.0.1:5173/#concept |
 | Studies | http://127.0.0.1:5173/#shader (also `#scatter`, `#path`, `#particle`, `#explore`, `#lsystem`, `#material`) |
 | System | http://127.0.0.1:5173/#system |
-| World V2 | http://127.0.0.1:5173/#world |
+| Midterm (World V2) | http://127.0.0.1:5173/#world |
 | Playground | http://127.0.0.1:5173/#playground |
 | **World Final** | **http://127.0.0.1:5173/#world-final** |
 | Archive | http://127.0.0.1:5173/#archive (one life: `#archive/<key>`) |
