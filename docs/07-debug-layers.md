@@ -58,7 +58,11 @@ Source: `Experiment07.jsx` (the `layers` state). Ten checkboxes, all on by defau
 
 **Why it helps.** When something looks wrong (a flicker, a dark patch, a drop in frame rate), turning layers off one by one finds the system responsible. Bloom on its own is a common culprit for full-screen flashes (see `?nan=1` below).
 
-> **TODO(author):** Add a screenshot of the Layers panel open, ideally with a pair of views (all layers on / only the body). My automated capture could not open it in view. Suggested path: `docs/assets/image/debug/layers-panel.jpg`.
+| Geometry | Deformation |
+|---|---|
+| ![System view, Geometry, on my machine](assets/image/debug/gpu-system-geometry.jpg) | ![System view, Deformation, on my machine](assets/image/debug/gpu-system-deformation.jpg) |
+
+<sub>Checking the live state on my own machine (GPU rendering). The central life (spiral, seed 884731) in warm, fairly dry water (T 0.70, M 0.32, U 0.15), so crystallization stays low at 0.05. **Left:** System → Geometry draws the membrane's own mesh as wireframe. **Right:** System → Deformation shows the calibrated rest radius (blue) against the deformed surface (white). The Live debug panel reports the frame rate (45–48 fps here) next to the seed, AGE, crystal level and water values, so I can tell whether a visual change or a drop in frame rate comes from the body or from the rest of the scene. The Layers button sits under the crystallization readout on the right.</sub>
 
 ## 4 · Environment and crystallization HUD
 
