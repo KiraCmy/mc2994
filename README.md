@@ -3,7 +3,6 @@
 *A procedural world of lost and possible lives.*
 
 **MC2994 Procedural World Building · Cornell University · Fall 2026 · Final project (Project 03)**
-<!-- TODO(author): add your name / NetID here if the course wants it. -->
 
 BORN ANOTHER is a procedural underwater world inhabited by fragile, finite digital lives. Here, words become environmental forces, shaping life without ever fully controlling it. Each being carries the traces of what it has lived through, gradually crystallizing before returning to the seabed. What remains is a record of its existence, its encounters, and the quiet imprint of your presence.
 

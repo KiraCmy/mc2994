@@ -148,4 +148,3 @@ Real problems and how they were found. Each is documented in the progress logs o
 | Repeated "rain" stalled near 0.56 | Experiment 01 env history sparkline | Impulses cancelled by damping (2.4/s) and relaxation (0.22/s) | Accumulated influence → target → soft follow |
 | Frame stutter in Experiment 01 | — | `setSim` called every animation frame, re-rendering WebGL trees | Step in a ref; publish to React at ~10 Hz |
 
-> **TODO(author):** If you remember a debug moment that used the System view or Layers panel directly, add it as a row (observed → tool → cause → fix).

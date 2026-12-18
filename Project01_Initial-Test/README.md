@@ -36,7 +36,6 @@ A stack of semi-transparent rectangular planes in 3D space. Through repetition, 
 - Keep the generator **pure** (data only) and separate from the three.js scene code. I kept this split in every later project.
 - The basic React + Vite + three.js setup, and committing to Git / GitHub.
 
-> **TODO(author):** One or two sentences on what was new to you here.
 
 ## Run it
 

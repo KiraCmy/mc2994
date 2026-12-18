@@ -108,7 +108,6 @@ The relief itself is computed in the membrane shader (`habitatShaders.js`). `sha
 ![One life under cold, warm and wet water](assets/image/final/03-form-triptych.jpg)
 <sub>The same life as its water turns cold (left), warm (centre) and wet (right). Screenshot from World Final.</sub>
 
-> **TODO(author):** For a controlled comparison, capture the same seed and AGE with only one parameter changed (e.g. turbulence 0 → 0.8 to show `strata`). Suggested path: `docs/assets/image/life/strata-sweep.jpg`.
 
 ---
 
