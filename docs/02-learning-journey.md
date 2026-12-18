@@ -139,7 +139,7 @@ At the midterm review, three instructors asked, in short ([summary](process/plan
 | 06 | Crystal Form Lab | `Experiment06.jsx` | Cold, moisture, warmth and turbulence acting on crystallization |
 | 07 | Final Habitat | `Experiment07.jsx` | Everything together → World Final |
 
-> **Side study, later removed.** Memory Lab (`#memory-lab`) turned a written memory into a signature that set world parameters. I didn't develop it further, and it was removed from the site for the final submission (its code is still in the git history). **TODO(author):** one line on why you stopped developing it.
+> **Side study, later removed.** Memory Lab (`#memory-lab`) turned a written memory into a signature that set world parameters. I didn't develop it further, and it was removed from the site for the final submission (its code is still in the git history). 
 
 ### 5a · Language as Environment (Experiment 01)
 
