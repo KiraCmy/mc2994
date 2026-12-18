@@ -5,7 +5,9 @@
 **MC2994 Procedural World Building · Cornell University · Fall 2026 · Final project (Project 03)**
 <!-- TODO(author): add your name / NetID here if the course wants it. -->
 
-Born Another is an underwater world of artificial lives. You don't sculpt them. You change the water they live in, by speaking or writing to it. Each life takes on the shape of what it lived through, crystallizes, dies and leaves remains on the sand. You choose which remains to keep.
+BORN ANOTHER is a procedural underwater world inhabited by fragile, finite digital lives. Here, words become environmental forces, shaping life without ever fully controlling it. Each being carries the traces of what it has lived through, gradually crystallizing before returning to the seabed. What remains is a record of its existence, its encounters, and the quiet imprint of your presence.
+
+Through these fleeting encounters, the project explores how emotional connections might emerge between humans and digital life, and what may linger within us long after that life has disappeared.
 
 **[▶ Live website](https://born-another.web.app)** · **[▶ Final video (YouTube)](https://youtu.be/JEjNkd8YC-Q)** · [Run it locally](#run-it-locally)
 
