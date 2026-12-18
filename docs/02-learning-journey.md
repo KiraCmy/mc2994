@@ -4,7 +4,6 @@
 
 This page follows the project from the first week of the course to World Final. Each stage records what I set out to do, how I tried it, what went wrong, what I learned and what I decided. The "what went wrong" notes come from the progress logs and the code; links to them are given at each stage.
 
-> **TODO(author):** The first-person reflection lines marked below are placeholders. Rewrite them in your own words.
 
 | # | Stage | Where it lives |
 |---|---|---|
@@ -41,7 +40,6 @@ This page follows the project from the first week of the course to World Final. 
 
 **Decision.** In Noise Lab the user keeps adjusting a terrain they own. For Project 03 I wanted to change that contract: the user would look after something that will end.
 
-> **TODO(author):** One or two sentences on where you were as a beginner (e.g. first time using three.js / Git?).
 
 ---
 
@@ -122,7 +120,6 @@ At the midterm review, three instructors asked, in short ([summary](process/plan
 | Is the AI input necessary? | AI only interprets words into three environment deltas; a rule-based parser works with no AI at all ([06](06-language-interaction.md)) |
 | Memory and persistent traces | Every shift of the water leaves a mark on the body; remains are kept in an Archive |
 
-> **TODO(author):** Did you consider dropping language input after the comment from Instructor 2? Why did you keep it? (One or two sentences.)
 
 ---
 
@@ -197,7 +194,6 @@ Crystallization became a level from 0 (fluid membrane) to 1 (full lattice). Cold
 | An AI answer could move the world too far | The model only proposes deltas; application rules cap one message at 0.5 per channel and the sum at 0.6, and every effect fades | `languageInfluence.js` |
 | Viewers couldn't see *why* the body changed | A System view (Geometry / Deformation) and a System Reveal that traces the four steps from words to form on screen | [07 Debug Layers](07-debug-layers.md) |
 
-> **TODO(author):** Add 1–2 before/after screenshots from World Final development if you have them (e.g. an early habitat vs. the final one). Suggested folder: `docs/assets/image/journey/`.
 
 ---
 
@@ -207,4 +203,3 @@ Crystallization became a level from 0 (fluid membrane) to 1 (full lattice). Cold
 - **From control to care.** I started with sliders on the body and ended with words that change only the water. The body responds through rules the user can't directly set.
 - **From animation to memory.** I started with an AGE clock that drove the look and ended with a body that keeps the marks of what happened to it, and remains that can be kept.
 
-> **TODO(author):** Your own closing reflection: what you would do differently, and the one thing you are most proud of learning. (3–5 sentences.)
