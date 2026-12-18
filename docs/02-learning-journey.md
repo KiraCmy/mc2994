@@ -168,7 +168,8 @@ At the midterm review, three instructors asked, in short ([summary](process/plan
 
 Crystallization became a level from 0 (fluid membrane) to 1 (full lattice). Cold nucleates, moisture supplies mass and turbulence breaks the lattice. The level grows more slowly than it melts, and fractures faster still. This function is the one World Final uses ([05](05-life-generation.md#4-crystallization)).
 
-> **TODO(author):** Add a screenshot of Experiment 06 (Crystal Form Lab), e.g. the "Deep freeze" vs. "Storm" presets. Suggested path: `docs/assets/image/journey/exp06-crystal-form.jpg`.
+![Experiment 06: Crystal Form Lab](assets/image/journey/exp06-crystal-form.jpg)
+<sub>Experiment 06, Crystal Form Lab: the Final Form body in cold, wet, calm water (temperature 0.24, moisture 0.66, turbulence 0.06). Crystallization is at 0.37 and rising toward its target of 0.54, so the lattice is forming at the growth sites. The panel on the right sets the shared medium and offers the Neutral, Deep freeze, Thaw and Storm presets.</sub>
 
 **What I learned in Playground.**
 - Isolate one variable; freeze everything else (seed, AGE, camera) and compare A/B in the same frame.
