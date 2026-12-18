@@ -33,7 +33,6 @@ Source folder: [`Project03_Born-Another/src/playground/finalHabitat/`](../Projec
 | `segmented` | Transverse bands | Dickinsonia |
 | `trilobite` | Meridian bundles | Trilobite |
 
-> **TODO(author):** Add a side-by-side screenshot of the three species at the same AGE. Suggested path: `docs/assets/image/life/species-compare.jpg`.
 
 ---
 

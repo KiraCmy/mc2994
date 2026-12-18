@@ -73,7 +73,6 @@ flowchart LR
 
 > **Note for the deployed site.** Firebase Hosting serves only static files, so `/api/interpret` doesn't exist there. On the public site, words are read by the offline rule-based parser. The AI interpreter runs when the project is started locally with `npm run dev` and a key in `.env.local`.
 >
-> **TODO(author):** Confirm that this is how you want to present it, or say if the final deployment adds a backend.
 
 ## 4 · Application rules: how much the world actually moves
 
@@ -113,7 +112,6 @@ What "It's raining." does downstream (computed with `crystallizationTarget`):
 
 For comparison, the rule-based parser (the deployed fallback) reads "It's raining." as moisture +0.5, intensity 0.575, confidence 0.6, 30 s.
 
-> **TODO(author):** Add 2–3 *live* AI test cases. Run `npm run dev` with your OpenAI key, type a sentence, and copy the interpreter's JSON from the terminal / panel together with a screenshot of the body before and after. Suggested folder: `docs/assets/image/language/`.
 
 | Before | After "It's raining." |
 |---|---|

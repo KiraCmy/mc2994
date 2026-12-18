@@ -85,7 +85,6 @@ Source: [`systemReveal.js`](../Project03_Born-Another/src/playground/finalHabita
 
 It is partly a debug view and partly an explanation for the viewer. It shows that the chain really runs, in order, on the live state. The layout function is pure and unit-tested (`systemReveal.test.js`), so the labels never overlap.
 
-> **TODO(author):** Add a screenshot or short GIF of the System Reveal (select a life, then press **System Reveal** in the bottom-right). Suggested path: `docs/assets/image/debug/system-reveal.jpg`.
 
 ## 6 · URL debug flags
 
@@ -133,7 +132,6 @@ There are test files for the terrain field, caves, crystal spires, kin, the foss
 
 The one failure is in an older Playground lab (`finalForm/exp05MorphologyTypes.test.js`, "material mode defaults to Pearlescent and survives morph presets": expected 1.35, got 1.2). A preset value was retuned after the test was written. It doesn't affect World Final.
 
-> **TODO(author):** Either update that test's expected value or leave it and keep this note.
 
 ---
 

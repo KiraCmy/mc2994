@@ -48,7 +48,6 @@ The soft ridge is `1 − (√(n² + k²) − k)`. It turns noise `n` into a roun
 
 `habitatColor()` tints the sand by height and slope.
 
-> **TODO(author):** Add a 3-step image: base mesh (wireframe) → displaced terrain → final shaded terrain, from the same camera. Suggested path: `docs/assets/image/world/terrain-steps.jpg`.
 
 ## 3 · The mesh and "height as meshed"
 
