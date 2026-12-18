@@ -45,11 +45,6 @@ const SYSTEM_SECTIONS = [
       },
     ],
   },
-  {
-    number: '04',
-    title: 'Exterior / Interior Mapping',
-    note: 'One procedural surface and one growth history viewed from both sides.',
-  },
 ]
 
 const CARE_FLOW = [
@@ -75,10 +70,46 @@ const CARE_FLOW = [
   },
 ]
 
+const FINAL_FLOW = [
+  {
+    title: 'Words',
+    note: 'Typed or spoken to the water',
+  },
+  {
+    title: 'Water',
+    note: 'Temperature / Moisture / Turbulence',
+  },
+  {
+    title: 'Form',
+    note: 'Ridges / Contraction / Blisters / Bands',
+  },
+  {
+    title: 'Crystal',
+    note: 'Level / Habit / Cut',
+  },
+  {
+    title: 'Remains',
+    note: 'Named and kept in the Archive',
+  },
+]
+
+/* The midterm's open questions, and how World Final answered them. */
 const CARE_QUESTIONS = [
-  'Does care make the organism feel more alive, or simply more game-like?',
-  'Should users be able to extend its lifespan, or only influence how it lives?',
-  'How much control can users have before the organism loses its autonomy?',
+  {
+    question: 'Does care make the organism feel more alive, or simply more game-like?',
+    answer:
+      'It cares through the water, not the body. Words change temperature, moisture and turbulence; the body answers by its own rules. Nothing is clicked, fed or repaired.',
+  },
+  {
+    question: 'Should users be able to extend its lifespan, or only influence how it lives?',
+    answer:
+      'Only how it lives. Words cannot extend a life; they change how it grows, crystallizes and ends, and every shift leaves a mark on the body.',
+  },
+  {
+    question: 'How much control can users have before the organism loses its autonomy?',
+    answer:
+      'Bounded control: one sentence moves each channel by at most 0.5, all words together by 0.6, and every effect fades. Once the body crystallizes, its form freezes.',
+  },
 ]
 
 function CareFlowArrow() {
@@ -103,7 +134,7 @@ export default function SystemPage({ header }) {
           <p>
             Procedural living-world system
             <br />
-            Midterm · October 2026
+            Midterm → World Final
           </p>
           <h1>
             Shaped by rules.
@@ -140,21 +171,35 @@ export default function SystemPage({ header }) {
           ))}
 
           <section className="system-page__section system-page__section--care">
-            <span>05</span>
+            <span>04</span>
             <div>
-              <p className="system-page__proposed">Proposed / Not Yet Implemented</p>
-              <h2>Care &amp; Consequences — A Proposed Interaction Model</h2>
+              <p className="system-page__proposed">Midterm → World Final</p>
+              <h2>From a Proposed Loop to a Living Medium</h2>
               <p>
-                A conceptual exploration of care-based interaction. The autonomous lifecycle
-                continues independently and eventually leads to death or preservation; the loop
-                below asks how intervention might feel like tending a life without making it fully
-                controllable.
+                At the midterm, care was proposed as a loop of direct interventions on one
+                organism. World Final moves the user's hand from the body to the water: words
+                change the medium several lives share, and each body answers in its own way,
+                crystallizes and ends.
               </p>
             </div>
 
             <div className="system-page__care">
+              <p className="system-page__proposed">Midterm · proposed loop</p>
               <div className="system-page__care-flow" role="list">
                 {CARE_FLOW.map((step, index) => (
+                  <div key={step.title} className="system-page__care-step-wrap">
+                    {index > 0 ? <CareFlowArrow /> : null}
+                    <article className="system-page__care-step" role="listitem">
+                      <h3>{step.title}</h3>
+                      <p>{step.note}</p>
+                    </article>
+                  </div>
+                ))}
+              </div>
+
+              <p className="system-page__proposed">World Final · as built</p>
+              <div className="system-page__care-flow" role="list">
+                {FINAL_FLOW.map((step, index) => (
                   <div key={step.title} className="system-page__care-step-wrap">
                     {index > 0 ? <CareFlowArrow /> : null}
                     <article className="system-page__care-step" role="listitem">
@@ -168,23 +213,33 @@ export default function SystemPage({ header }) {
               <div className="system-page__care-outcome">
                 <span className="system-page__care-outcome-rule" aria-hidden="true" />
                 <p>
-                  <span>Autonomous lifecycle continues independently</span>
+                  <span>Lives keep their own clocks</span>
                   <span className="system-page__care-arrow" aria-hidden="true">
                     →
                   </span>
-                  <strong>Death / Preservation</strong>
+                  <strong>Death / Remains / Archive</strong>
                 </p>
               </div>
 
-              <p className="system-page__care-example">
-                Example: Protecting one crystal region may consume resources needed by another.
-              </p>
-
               <ol className="system-page__care-questions">
-                {CARE_QUESTIONS.map((question, index) => (
-                  <li key={question}>
+                {CARE_QUESTIONS.map((item, index) => (
+                  <li key={item.question}>
                     <span>{String(index + 1).padStart(2, '0')}</span>
-                    <p>{question}</p>
+                    <p>
+                      {item.question}
+                      <span
+                        style={{
+                          display: 'block',
+                          marginTop: '0.45rem',
+                          color: '#686b69',
+                          fontSize: '0.92rem',
+                          letterSpacing: 'normal',
+                          fontWeight: 400,
+                        }}
+                      >
+                        World Final: {item.answer}
+                      </span>
+                    </p>
                   </li>
                 ))}
               </ol>
@@ -195,15 +250,20 @@ export default function SystemPage({ header }) {
             className="system-page__section"
             style={{ borderTop: '1px solid rgba(23, 24, 23, 0.2)' }}
           >
-            <span>06</span>
+            <span>05</span>
             <div>
               <h2>World Final System — Language → Environment → Crystallization</h2>
               <p>
-                Sections 01–05 show the system at the midterm. This sheet is the system as built
+                Sections 01–03 show the system at the midterm, and 04 how it changed. This sheet is the system as built
                 for World Final: how words shift the water, how the water shapes the body, and
                 what it becomes. It also runs live in World Final (System view and System Reveal),
                 and is documented in the{' '}
-                <a href="https://github.com/KiraCmy/mc2994" target="_blank" rel="noreferrer">
+                <a
+                  href="https://github.com/KiraCmy/mc2994"
+                  target="_blank"
+                  rel="noreferrer"
+                  style={{ color: 'inherit', textUnderlineOffset: '0.2em' }}
+                >
                   GitHub repository
                 </a>
                 .
