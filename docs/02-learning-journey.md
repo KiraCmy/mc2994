@@ -6,16 +6,16 @@ This page follows the project from the first week of the course to World Final. 
 
 > **TODO(author):** The first-person reflection lines marked below are placeholders. Rewrite them in your own words.
 
-| # | Stage | When (first commit) | Where it lives |
-|---|---|---|---|
-| 0 | [Initial Test and Noise Lab](#stage-0--initial-test-and-noise-lab) | Aug 31 – Sep 23 | [`Project01_Initial-Test/`](../Project01_Initial-Test), [`Project02_Noise-Lab/`](../Project02_Noise-Lab) |
-| 1 | [Concept: a life with a built-in end](#stage-1--concept-a-life-with-a-built-in-end) | Sep 28 | `#concept` |
-| 2 | [Studies: one organism, many questions](#stage-2--studies-one-organism-many-questions) | Sep 29 – Oct 6 | `#shader` … `#material` |
-| 3 | [World V2 and the Life Engine (midterm)](#stage-3--world-v2-and-the-life-engine-midterm) | Oct 13 | `#world` |
-| 4 | [Midterm feedback: from an object to a world](#stage-4--midterm-feedback-from-an-object-to-a-world) | Oct 14 | [feedback summary](process/planning/BORN%20ANOTHER%20%E2%80%94%20Midterm%20Feedback%20Summary.md) |
-| 5 | [Playground: one question at a time](#stage-5--playground-one-question-at-a-time) | Oct 21 – Nov 8 | `#playground` |
-| 6 | [World Final: putting it together](#stage-6--world-final-putting-it-together) | Nov 8 – Dec 17 | `#world-final` |
-| 7 | [Where I ended up](#stage-7--where-i-ended-up) | — | — |
+| # | Stage | Where it lives |
+|---|---|---|
+| 0 | [Initial Test and Noise Lab](#stage-0--initial-test-and-noise-lab) | [`Project01_Initial-Test/`](../Project01_Initial-Test), [`Project02_Noise-Lab/`](../Project02_Noise-Lab) |
+| 1 | [Concept: a life with a built-in end](#stage-1--concept-a-life-with-a-built-in-end) | `#concept` |
+| 2 | [Studies: one organism, many questions](#stage-2--studies-one-organism-many-questions) | `#shader` … `#material` |
+| 3 | [World V2 and the Life Engine (midterm)](#stage-3--world-v2-and-the-life-engine-midterm) | `#world` |
+| 4 | [Midterm feedback: from an object to a world](#stage-4--midterm-feedback-from-an-object-to-a-world) | [feedback summary](process/planning/BORN%20ANOTHER%20%E2%80%94%20Midterm%20Feedback%20Summary.md) |
+| 5 | [Playground: one question at a time](#stage-5--playground-one-question-at-a-time) | `#playground` |
+| 6 | [World Final: putting it together](#stage-6--world-final-putting-it-together) | `#world-final` |
+| 7 | [Where I ended up](#stage-7--where-i-ended-up) | — |
 
 ---
 
@@ -24,14 +24,14 @@ This page follows the project from the first week of the course to World Final. 
 **Intention.** Learn the course tools: React, three.js, Vite and Git, and what "procedural" means in practice.
 
 **Method.**
-- **Project 01, Initial Test** (Sep 2) is a page of semi-transparent rectangular planes stacked in 3D. Layers, spacing, scale, opacity and a start/end colour are live sliders (`Project01_Initial-Test/src/generateLayerPlanes.js`, `ControlBar.jsx`). The form is generated from parameters, not modelled.
-- **Project 02, Noise Lab** (Sep 9–23) is a curl-noise instrument. One 2D field is read as a map, a terrain, a simulation (wind, particles, erosion) and, separately, a voxel volume. The pipeline is FBM potential → shaping → finite-difference curl → height ([Noise Lab README](../Project02_Noise-Lab/README.md)).
+- **Project 01, Initial Test** is a page of semi-transparent rectangular planes stacked in 3D. Layers, spacing, scale, opacity and a start/end colour are live sliders (`Project01_Initial-Test/src/generateLayerPlanes.js`, `ControlBar.jsx`). The form is generated from parameters, not modelled.
+- **Project 02, Noise Lab** is a curl-noise instrument. One 2D field is read as a map, a terrain, a simulation (wind, particles, erosion) and, separately, a voxel volume. The pipeline is FBM potential → shaping → finite-difference curl → height ([Noise Lab README](../Project02_Noise-Lab/README.md)).
 
 | Project 01 · Initial Test | Project 02 · Noise Lab (3D tab) |
 |---|---|
 | ![](assets/image/journey/p01-initial-test.png) | ![](assets/image/journey/p02-noise-lab-3d.png) |
 
-<sub>Both captured from local runs of the current code on Dec 17.</sub>
+<sub>Both captured from local runs of the current code.</sub>
 
 **What I ran into.** A heightfield can't make caves or overhangs, so the voxel tab had to sample a separate 3D density function instead of the curl heightfield.
 
@@ -107,7 +107,7 @@ This page follows the project from the first week of the course to World Final. 
 
 ## Stage 4 · Midterm feedback: from an object to a world
 
-At the midterm review (Oct 14) three instructors asked, in short ([summary](process/planning/BORN%20ANOTHER%20%E2%80%94%20Midterm%20Feedback%20Summary.md)):
+At the midterm review, three instructors asked, in short ([summary](process/planning/BORN%20ANOTHER%20%E2%80%94%20Midterm%20Feedback%20Summary.md)):
 
 1. How can the organism become part of a larger world, with relationships between lives?
 2. Why should users care? The visuals are strong but the motivation isn't clear. Is AI language input necessary?
@@ -142,7 +142,7 @@ At the midterm review (Oct 14) three instructors asked, in short ([summary](proc
 | 06 | Crystal Form Lab | `Experiment06.jsx` | Cold, moisture, warmth and turbulence acting on crystallization |
 | 07 | Final Habitat | `Experiment07.jsx` | Everything together → World Final |
 
-> **Side study, later removed.** Memory Lab (`#memory-lab`, first committed Oct 21) turned a written memory into a signature that set world parameters. I didn't develop it further, and it was removed from the site for the final submission (its code is still in the git history, up to commit `2e5359f`). **TODO(author):** one line on why you stopped developing it.
+> **Side study, later removed.** Memory Lab (`#memory-lab`) turned a written memory into a signature that set world parameters. I didn't develop it further, and it was removed from the site for the final submission (its code is still in the git history). **TODO(author):** one line on why you stopped developing it.
 
 ### 5a · Language as Environment (Experiment 01)
 

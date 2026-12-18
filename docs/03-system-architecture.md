@@ -58,7 +58,7 @@ flowchart TB
 <sub>Implementation diagram drawn from the source code. The arrows are the real dependencies; there are no arrows back from the body to the water.</sub>
 
 ![Language → Environment → Crystallization mapping sheet](assets/image/final/language-environment-crystallization.jpg)
-<sub>The same system as a design sheet (November 2026): how words shift the water, how the water shapes the form and its crystals, and what remains. It is also shown at the end of the website's System page (`#system`, section 05).</sub>
+<sub>The same system as a design sheet: how words shift the water, how the water shapes the form and its crystals, and what remains. It is also shown at the end of the website's System page (`#system`, section 05).</sub>
 
 **Reading the diagram.**
 - **One shared state, many readers.** The water (T, M, U) is the hub. The body's morph, its crystallization, its history and the atmosphere all read it. None of them write back to it.
@@ -102,4 +102,4 @@ World Final is one route in a single-page React app with hash routing (`src/mode
 **Stack.** React 19, @react-three/fiber 9, drei 10, three r186, Vite 8 and oxlint, hosted on Firebase Hosting.
 
 ![Earlier system diagram from the midterm](assets/image/concept_diagram02.png)
-<sub>Midterm diagram (October): one Life Engine with two views of it, exterior and interior. This was the plan at the time. The final architecture above replaced the interior view with a shared habitat.</sub>
+<sub>Midterm diagram: one Life Engine with two views of it, exterior and interior. This was the plan at the time. The final architecture above replaced the interior view with a shared habitat.</sub>

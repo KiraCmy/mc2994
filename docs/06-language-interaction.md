@@ -33,7 +33,7 @@ flowchart LR
 ## 2 · Input
 
 - **Typing.** The field "Tell it something, or tap the mic…".
-- **Speech.** `speechInput.js` uses the browser Speech Recognition API (Chrome, Edge, Safari). The module only receives the transcript. Added Nov 16 and refined Dec 17.
+- **Speech.** `speechInput.js` uses the browser Speech Recognition API (Chrome, Edge, Safari). The module only receives the transcript.
 - Input is trimmed and cut to `BA_AI_MAX_INPUT_CHARS` (default 500).
 
 ## 3 · Interpretation (server)

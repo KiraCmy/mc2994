@@ -6,9 +6,9 @@
 
 ## Reflection
 
-**From a compelling form to a relationship.** The Studies (September–October) were about how one organism looks: surface, decay, material, growths. The midterm feedback asked a different question: why would anyone care, and what is the organism part of? The final work moves the effort from the body's appearance to the *relationship* between the life, its water and the person speaking to it.
+**From a compelling form to a relationship.** The Studies were about how one organism looks: surface, decay, material, growths. The midterm feedback asked a different question: why would anyone care, and what is the organism part of? The final work moves the effort from the body's appearance to the *relationship* between the life, its water and the person speaking to it.
 
-> **TODO(author):** In your words: what changed in how you think about procedural design between September and December?
+> **TODO(author):** In your words: what changed in how you think about procedural design from the start of the course to the end?
 
 **Candidate themes to confirm or drop:**
 - Procedural variation does not automatically create meaningful surprise. Variation became meaningful when it was tied to what *this* viewer did (marks, the watched side, the words).
@@ -19,7 +19,7 @@
 
 ## How the final work answers the midterm feedback
 
-| Feedback (Oct 14) | Addressed? | How / what is missing |
+| Midterm feedback | Addressed? | How / what is missing |
 |---|---|---|
 | Move from one organism to relationships and an ecosystem | Partly | Several lives share one water and move around one another (kin sim: drift, separation, seeking). They don't yet affect each other's growth or fate. |
 | Give users a reason to care | Partly | Each life is named from its own story, identified as an extinct form, and can be kept. **TODO(author):** your view |
