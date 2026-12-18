@@ -2,51 +2,46 @@
 
 [← Back to README](../README.md) · Previous: [07 Debug Layers](07-debug-layers.md) · Next: [09 Disclosure](09-disclosure.md)
 
-> **TODO(author):** This page is mostly yours to write. The structure and the facts below come from the code and the midterm feedback. The reflections are placeholders. Keep what is true for you, and delete or rewrite the rest.
-
 ## Reflection
 
-**From a compelling form to a relationship.** The Studies were about how one organism looks: surface, decay, material, growths. The midterm feedback asked a different question: why would anyone care, and what is the organism part of? The final work moves the effort from the body's appearance to the *relationship* between the life, its water and the person speaking to it.
+### Where I started
 
-> **TODO(author):** In your words: what changed in how you think about procedural design from the start of the course to the end?
+When I started this course, what drew me to procedural work was the *look* of it: intricate, organic forms that seemed impossible to model by hand. I was attracted to the result, but I didn't really know how those forms were generated. My idea of "procedural" was a general one: something made by code instead of by hand, with some randomness in it.
 
-**Candidate themes to confirm or drop:**
-- Procedural variation does not automatically create meaningful surprise. Variation became meaningful when it was tied to what *this* viewer did (marks, the watched side, the words).
-- Visual immersion does not automatically create attachment. The naming of remains, the identification and the choice to keep were added for that.
-- Constraining the AI (deltas only, capped, fading) made it more useful, not less.
+### What changed
 
-> **TODO(author):** Which of these do you agree with? Add one more of your own.
+Building Born Another changed that. Step by step, I learned what actually sits behind a form like that:
+
+- **A form is a set of rules and parameters, not a picture.** In Project 01 I saw for the first time that a handful of numbers (layers, spacing, scale) could describe a whole object. In Noise Lab I learned that one noise field can be read as a map, a terrain and a simulation at the same time.
+- **Every parameter has a visible meaning.** Working on the shader studies and the Playground experiments, I learned to change one value at a time and watch what it does: how noise frequency changes a surface, why displacement needs matching normals, how a smoothstep range decides when a morph begins. The parameter tables on pages [04](04-world-generation.md) and [05](05-life-generation.md) are the result of that habit.
+- **Technical work happens in small, testable steps.** Most of my progress came from isolating one question (in Playground), comparing A and B with the same seed, and keeping the logic in small pure functions that I could test. Debug views became as important to me as the final image.
+- **A procedural system can carry meaning.** By the end, the parameters were no longer just visual controls. Temperature, moisture and turbulence became the way a visitor's words reach a life, and the rules decide what that life remembers.
+
+### What I take away
+
+I started out wanting to make beautiful forms. I finish understanding how they are built: which algorithm produces which shape, which parameter controls which quality, and how to design a system where the form is a consequence of what happens rather than something I fix in advance.
 
 ## How the final work answers the midterm feedback
 
-| Midterm feedback | Addressed? | How / what is missing |
-|---|---|---|
-| Move from one organism to relationships and an ecosystem | Partly | Several lives share one water and move around one another (kin sim: drift, separation, seeking). They don't yet affect each other's growth or fate. |
-| Give users a reason to care | Partly | Each life is named from its own story, identified as an extinct form, and can be kept. **TODO(author):** your view |
-| Reconsider AI language input | Kept, but constrained | AI only reads meaning; the rule parser works without it; the effect on the world is bounded |
-| Avoid a linear birth → death line; meaningful trade-offs | Not much | The life cycle is still linear. Crystallization can thaw and refreeze before the form is frozen, but there is no trade-off like "shorten one life to enrich another" |
-| Persistent memory | Yes | History marks, thermal-memory lessons from Experiment 01, the Archive and the cavern |
+| Midterm feedback | Response in World Final |
+|---|---|
+| **Move from one organism to relationships and an ecosystem** | Several lives now share one body of water and move around one another. The relationship I chose to build is the shared medium: what a visitor says to the water reaches every life at once, and each species answers it differently. I kept each body's form as its own record, so that every set of remains tells the story of one life. |
+| **Give users a reason to care** | Each life responds to what the visitor says and keeps marks of it. When it dies, its remains are identified as the extinct form it followed and named from its own story, including the last words said into its water. The visitor decides whether to keep it in the Archive and the cavern. Care becomes attention, and the choice of what to remember. |
+| **Reconsider AI language input** | I kept language because it lets visitors bring memories and feelings instead of numbers. I narrowed the AI's role to reading meaning: it only proposes small changes to the water, the world rules decide the effect, and an offline parser keeps the piece working without AI. |
+| **Avoid a linear birth → death line; meaningful trade-offs** | Within a life, change is not one-directional: crystallization grows, melts, fractures and re-forms as the water changes. The trade-off is in the water itself: cold, wet, calm water produces the richest crystals, but it also freezes the body's form sooner. The end of each life stays fixed on purpose, because a life with a built-in end is the core of the concept. |
+| **Persistent memory** | Every shift of the water leaves a mark on the body, the life log records what happened, and the remains are kept in the Archive and rest in the cavern under the dunes. |
 
 ## Limitations
 
-These are verified against the current code:
-
-1. **One-way coupling.** Words → water → body. The body never changes the water, and lives don't influence one another's form.
-2. **The AI runs only locally.** The deployed site has no backend, so visitors there get the rule-based parser (English keywords only).
-3. **The Archive is per browser** (`localStorage`, at most 60 entries). It doesn't sync, and clearing site data deletes it.
-4. **The world is the same every visit** (terrain seed 4127). Variety comes from the lives, not from the place.
-5. **Not a physical simulation.** Crystallization, morph and the population are designed rules with tuned constants. They are not physically accurate models of crystal growth or ecology.
-6. **Performance.** The habitat is heavy: bloom, transmission materials, many crystals. On weak GPUs it runs slowly; the Layers panel can turn parts off.
-7. **Emotional effect not tested.** There was no user study, so whether people feel care or attachment has not been validated.
+- **The emotional effect hasn't been tested with users.** I designed for care and attachment, but I didn't run a study with different visitors, so I can't yet say how people actually respond.
+- **The public website uses the offline language parser.** Firebase Hosting serves static files only, so the AI interpreter runs when the project is started locally with an API key. On the public site, words are read by the rule-based parser (English keywords).
+- **The Archive is stored in the visitor's own browser.** It doesn't sync between devices, and clearing site data removes it.
+- **The rules are designed, not physically simulated.** Crystallization, morphing and the population follow rules and constants I tuned for the experience, not physical models of crystal growth or ecology.
+- **Performance depends on the visitor's graphics card.** The habitat uses bloom, glass-like materials and many crystals, so it runs more smoothly on some machines than on others (in my tests, more smoothly on a MacBook than on my Windows PC).
 
 ## Future work
 
-Kept separate from what is implemented:
-
-- Lives that affect each other (sharing or competing for the water; a death that changes the water for the others).
-- Non-linear life cycles: recovery and transformation, and trade-offs between one life and the habitat.
-- A backend for the interpreter on the public site, with rate limits.
-- A shared or persistent world memory (lineage: new lives carrying traces of kept ones, as in the original concept).
-- A small user study on whether naming and keeping remains changes how people treat the next life.
-
-> **TODO(author):** Reorder or cut these to match what you would actually do next.
+- Test the experience with a small group of visitors, to see whether naming and keeping remains changes how people treat the next life.
+- Let lives influence one another more directly, for example a death that changes the water for the others.
+- Add a small backend so the AI interpreter also runs on the public website.
+- Carry traces of kept lives into new ones (lineage), as described in the original concept.
